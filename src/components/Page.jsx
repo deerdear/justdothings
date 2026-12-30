@@ -14,7 +14,7 @@ const Page = ({ title, banner, children }) => {
   return (
     <>
       {banner || (
-        <div className="bg-sea text-white">
+        <div className="bg-ink text-white">
           <p className={`${SHELL} py-4 font-bold`}>
             <Link to="/" className="no-underline hover:text-white hover:underline">
               {SITE}

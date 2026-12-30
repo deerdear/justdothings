@@ -18,7 +18,7 @@ const bookKey = (book) => `${book.title}|${book.author}`;
 // React state, so keyboard and find-in-page behaviour come for free.
 const Book = ({ book }) => (
   <details>
-    <summary className="cursor-pointer py-1 hover:text-sea">
+    <summary className="cursor-pointer py-1 hover:text-ink">
       {book.title}
       {book.highlight && <span title="Especially good">*</span>}
       <span className="text-slate">, {book.author}</span>
@@ -91,8 +91,8 @@ const FilterRow = ({ active, onPick }) => (
         onClick={() => onPick(f.key)}
         className={
           active === f.key
-            ? 'bg-sea px-2 text-white'
-            : 'px-2 hover:text-sea hover:underline'
+            ? 'bg-ink px-2 text-white'
+            : 'px-2 hover:text-ink hover:underline'
         }
       >
         {f.label}

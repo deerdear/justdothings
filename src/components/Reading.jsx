@@ -16,7 +16,7 @@ const Reading = () => (
           {/* Books read outside Libby have no link, so they render as text. */}
           {book.url ? <a href={book.url}>{book.title}</a> : book.title}
           {book.highlight && (
-            <span className="font-bold text-sea" title="Especially good">
+            <span className="font-bold text-ink" title="Especially good">
               *
             </span>
           )}

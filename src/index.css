@@ -10,11 +10,11 @@
   }
 
   h2 {
-    @apply text-xl font-bold leading-snug text-sea;
+    @apply text-xl font-bold leading-snug text-ink;
   }
 
   a {
-    @apply underline decoration-sea/30 decoration-1 underline-offset-4 hover:text-sea hover:decoration-sea hover:decoration-2;
+    @apply underline decoration-ink/30 decoration-1 underline-offset-4 hover:text-ink hover:decoration-ink hover:decoration-2;
   }
 
   :focus-visible {
@@ -22,6 +22,6 @@
   }
 
   ::selection {
-    @apply bg-sea text-white;
+    @apply bg-ink text-white;
   }
 }

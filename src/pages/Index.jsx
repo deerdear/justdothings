@@ -8,7 +8,7 @@ import Contact from '../components/Contact';
 const LINK = 'decoration-white/50 hover:text-white hover:decoration-white';
 
 const Banner = () => (
-  <header className="relative overflow-hidden bg-sea text-white">
+  <header className="relative overflow-hidden bg-ink text-white">
     <div className={`${SHELL} relative z-10 pb-6 pt-12 lg:py-20`}>
       <div className="lg:max-w-[29rem]">
         <h1 className="whitespace-nowrap text-[clamp(2rem,11vw,2.6rem)] font-bold leading-none tracking-tight sm:text-6xl">

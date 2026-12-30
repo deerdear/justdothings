@@ -63,3 +63,6 @@ Owner found the plain version too simple and asked for prettier, and to drop Eur
 - `src/components/Wake.jsx` draws a Kelvin ship wake from the stationary-phase equations; it ties to
   the submarine-detection part of Observations from Earth. Static SVG, no animation.
 - European Fellowship deleted; `/essays/two` redirects to `/`.
+
+Colour then changed from sea blue to near-black (`ink`, #17191c), picked by the owner from cobalt,
+spruce, buoy red and near-black. There is no separate accent colour now.

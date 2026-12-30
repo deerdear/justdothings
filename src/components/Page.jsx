@@ -1,25 +1,21 @@
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 
-/**
- * The sheet every page is printed on. Content sits directly on the paper —
- * no card, no shadow, no rounded corners — with the measure held narrow.
- */
-const Page = ({ children, back = true, width = 'prose' }) => {
-  const measure = width === 'wide' ? 'max-w-3xl' : 'max-w-[40rem]';
+const SITE = 'Jonatan Luther-Bergquist';
+
+const Page = ({ title, children }) => {
+  useEffect(() => {
+    document.title = title ? `${title} - ${SITE}` : SITE;
+  }, [title]);
 
   return (
-    <div className="min-h-screen px-6 py-16 sm:px-10 sm:py-24">
-      <div className={`mx-auto ${measure}`}>
-        {back && (
-          <Link
-            to="/"
-            className="label mb-12 inline-block transition-colors hover:text-oxblood"
-          >
-            ← Back
-          </Link>
-        )}
-        {children}
-      </div>
+    <div className="max-w-[42rem] px-5 py-8 sm:px-12 sm:py-12">
+      {title && (
+        <p className="mb-8">
+          <Link to="/">{SITE}</Link>
+        </p>
+      )}
+      {children}
     </div>
   );
 };

@@ -4,7 +4,7 @@ import { navItems } from "./nav-items";
 
 const App = () => (
   <BrowserRouter>
-    <Suspense fallback={<div className="p-8 text-center">Loading...</div>}>
+    <Suspense fallback={null}>
       <Routes>
         {navItems.map(({ to, page }) => (
           <Route key={to} path={to} element={page} />

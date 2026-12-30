@@ -14,65 +14,35 @@ const books = [...allBooks]
 // Not every book has a Libby URL, so identity is title + author.
 const bookKey = (book) => `${book.title}|${book.author}`;
 
-/**
- * Collapsed, the list reads as an index of titles. Opening one reveals the
- * detail. Native <details> rather than React state, so keyboard and find-in-
- * page behaviour come for free — and the title is the toggle, which means the
- * Libby link moves into the body so each control does one thing.
- */
+// Collapsed, the list reads as an index of titles. Native <details> rather than
+// React state, so keyboard and find-in-page behaviour come for free.
 const Book = ({ book }) => (
-  <details className="group">
-    <summary className="flex cursor-pointer list-none items-baseline justify-between gap-4 py-[0.45rem] text-[1.08rem] leading-snug text-ink transition-colors hover:text-oxblood [&::-webkit-details-marker]:hidden">
-      <span className="min-w-0">
-        {book.title}
-        {book.highlight && (
-          <span className="ml-1 select-none text-oxblood" title="Especially good">
-            *
-          </span>
-        )}
-        <span className="ml-2 text-[0.95rem] italic text-ink-faint">
-          {book.author}
-        </span>
-      </span>
-      <span className="shrink-0 select-none text-[0.85rem] text-oxblood/45">
-        <span className="group-open:hidden">+</span>
-        <span className="hidden group-open:inline">−</span>
-      </span>
+  <details>
+    <summary className="cursor-pointer py-0.5 hover:text-red-700">
+      {book.title}
+      {book.highlight && <span title="Especially good">*</span>}
+      <span className="text-neutral-600">, {book.author}</span>
     </summary>
 
-    <div className="pb-6 pt-1.5">
-      {/* Author is already on the collapsed row, so it isn't repeated here.
-          Books read outside Libby have no format or link, so the line is
+    <div className="mb-4 mt-1 space-y-2 pl-5">
+      {/* Books read outside Libby have no format or link, so the line is
           assembled from whatever is actually present. */}
-      <p className="text-[0.96rem] text-ink-faint">
-        {[book.format, book.series, themeLabel(book.theme)]
+      <p className="text-neutral-600">
+        {[
+          book.format,
+          book.series,
+          themeLabel(book.theme),
+          book.unfinished && 'unfinished',
+        ]
           .filter(Boolean)
-          .join(' · ')}
-        {book.unfinished && <span className="italic"> · unfinished</span>}
+          .join(', ')}
       </p>
-
-      {book.blurb && (
-        <p className="mt-3 text-[1.02rem] leading-[1.65] text-ink-soft">
-          {book.blurb}
-        </p>
-      )}
-
-      {/* My own take, set off by a red rule the way a marginal note would be. */}
-      {book.note && (
-        <p className="mt-3 border-l-2 border-oxblood/25 pl-4 text-[1.02rem] italic leading-[1.6] text-ink-soft">
-          {book.note}
-        </p>
-      )}
-
+      {book.blurb && <p>{book.blurb}</p>}
+      {book.note && <p>My note: {book.note}</p>}
       {book.url && (
-        <a
-          href={book.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="label mt-4 inline-block transition-colors hover:text-oxblood"
-        >
-          Libby ↗
-        </a>
+        <p>
+          <a href={book.url}>Libby</a>
+        </p>
       )}
     </div>
   </details>
@@ -112,20 +82,23 @@ const FILTERS = [
 ];
 
 const FilterRow = ({ active, onPick }) => (
-  <nav className="flex flex-wrap gap-x-5 gap-y-2">
+  <div className="flex flex-wrap gap-x-4 gap-y-1">
     {[{ key: null, label: 'All' }, ...FILTERS].map((f) => (
       <button
         key={f.key ?? 'all'}
         type="button"
+        aria-pressed={active === f.key}
         onClick={() => onPick(f.key)}
-        className={`label transition-colors hover:text-oxblood ${
-          active === f.key ? 'text-oxblood' : ''
-        }`}
+        className={
+          active === f.key
+            ? 'font-bold'
+            : 'text-blue-700 underline underline-offset-2 hover:text-red-700'
+        }
       >
         {f.label}
       </button>
     ))}
-  </nav>
+  </div>
 );
 
 const Reading = () => {
@@ -134,49 +107,26 @@ const Reading = () => {
   const shown = filter
     ? books.filter(filter.test || ((b) => filter.themes.includes(b.theme)))
     : books;
-  const years = groupByYear(shown);
 
   return (
-    <Page>
-      <header className="rise mb-14">
-        <h1 className="text-[2.6rem] font-medium leading-tight tracking-[-0.015em] text-ink">
-          Reading
-        </h1>
-        <hr className="rule mt-8 w-16" />
-        <p className="mt-6 text-[1.05rem] leading-relaxed text-ink-soft">
-          {books.length} books, newest first. Open one for what it is and what
-          I thought. A red <span className="text-oxblood">*</span> marks the
-          especially good ones.
+    <Page title="Reading">
+      <header className="space-y-4">
+        <h1>Reading</h1>
+        <p>
+          {books.length} books, newest first. Click one for details and what I
+          thought. * marks the especially good ones.
         </p>
-        <div className="mt-8">
-          <FilterRow active={filterKey} onPick={setFilterKey} />
-        </div>
-        {filter && (
-          <p className="mt-4 text-[0.95rem] italic text-ink-faint">
-            {shown.length} in {filter.label}
-          </p>
-        )}
+        <FilterRow active={filterKey} onPick={setFilterKey} />
       </header>
 
-      {years.map(([year, yearBooks], i) => (
-        <section
-          key={year}
-          className="rise mb-14 last:mb-0"
-          style={{ animationDelay: `${Math.min(i * 70 + 120, 400)}ms` }}
-        >
-          <div className="flex items-baseline justify-between">
-            <h2 className="label">{year}</h2>
-            <span className="text-[0.9rem] tabular-nums text-ink-faint">
-              {yearBooks.length}
-            </span>
-          </div>
-          <hr className="rule mt-2.5" />
-
-          <div className="divide-y divide-ink-rule/60">
-            {yearBooks.map((book) => (
-              <Book key={bookKey(book)} book={book} />
-            ))}
-          </div>
+      {groupByYear(shown).map(([year, yearBooks]) => (
+        <section key={year} className="mt-8">
+          <h2>
+            {year} ({yearBooks.length})
+          </h2>
+          {yearBooks.map((book) => (
+            <Book key={bookKey(book)} book={book} />
+          ))}
         </section>
       ))}
     </Page>

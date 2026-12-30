@@ -29,3 +29,27 @@ essay in Chrome with no console errors and no third-party requests; curl tests o
 `npm run lint` already failed before this work (233 errors, mostly unescaped quotes in essays).
 
 Not done: GitHub branch protection on `main` (account setting, left to the owner).
+
+## 2026-12-30 — plain redesign, writing synced to Inflection (branch `feat/plain-redesign`)
+
+Owner asked for the site to look less Claude-made. The August letterpress design (cream paper,
+EB Garamond, oxblood, letterspaced caps, hairlines, fleuron, staggered fade-in) was the problem.
+
+- **Look**: white page, Helvetica/Arial, blue underlined links, left-aligned column. No webfonts,
+  animation, nav bar or footer. Don't reintroduce the letterpress styling.
+- **Copy**: the "just do things" paragraph is the owner's own (Dec 2024), so it stays.
+- **Writing**: `src/components/Writing.jsx` lists everything bylined Jonatan on
+  inflection.fund/writings (source: `/rss.xml`, `dc:creator`). Three feed items 404 under
+  `/writings/`: Free power at high cost (link to Hard Futures Substack), Maritime Surveillance
+  Economics and Economics of the Stratosphere (link to their dashboards).
+- **Removed local essays**: Radical Aero and When LEO Fails are by Alexander Lange; Observations
+  from Earth was a copy missing its cost table. All three 301 to Inflection in `public/_redirects`,
+  as does `/digest` to `/`. The SVRGN Substack is now Hard Futures.
+- **Address to Machine Offensive 2.0**: "February 15, 2024" was added by the gpt-engineer bot on
+  2024-12-09. The text was committed 2024-12-08 and looks ahead to 2025, so now "December 2024".
+- **European Fellowship**: subheadings and list had collapsed into paragraphs; now real markup.
+- Dropped Digest, the EssayThree placeholder, Departure Mono, components.json and six unused
+  packages. Added a not-found page (unknown URLs used to render blank).
+
+Verified: build, all Writing links 200, pages checked in Chrome on the dev server incl. 375px.
+Netlify redirects can only be checked once deployed. Lint still fails on unescaped quotes.

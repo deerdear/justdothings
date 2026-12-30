@@ -4,7 +4,12 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["Helvetica Neue", "Helvetica", "Arial", "sans-serif"],
+        sans: ["'Familjen Grotesk Variable'", "Helvetica Neue", "Arial", "sans-serif"],
+      },
+      colors: {
+        sea: "#00506b",
+        ink: "#14242b",
+        slate: "#536870",
       },
     },
   },

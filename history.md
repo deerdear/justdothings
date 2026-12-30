@@ -53,3 +53,13 @@ EB Garamond, oxblood, letterspaced caps, hairlines, fleuron, staggered fade-in) 
 
 Verified: build, all Writing links 200, pages checked in Chrome on the dev server incl. 375px.
 Netlify redirects can only be checked once deployed. Lint still fails on unescaped quotes.
+
+### Follow-up, same day: colour and structure
+
+Owner found the plain version too simple and asked for prettier, and to drop European Fellowship.
+
+- Deep sea blue (`sea` in `tailwind.config.js`), Familjen Grotesk (self-hosted, Stockholm foundry),
+  headings in a left column, Writing grouped by year.
+- `src/components/Wake.jsx` draws a Kelvin ship wake from the stationary-phase equations; it ties to
+  the submarine-detection part of Observations from Earth. Static SVG, no animation.
+- European Fellowship deleted; `/essays/two` redirects to `/`.

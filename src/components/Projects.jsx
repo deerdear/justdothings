@@ -25,10 +25,13 @@ const PROJECTS = [
 
 const Projects = () => (
   <Section id="projects" title="Projects">
-    <ul className="space-y-1">
+    <ul className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
       {PROJECTS.map(({ href, title, note }) => (
         <li key={href}>
-          <a href={href}>{title}</a>, {note}
+          <a href={href} className="text-xl font-bold">
+            {title}
+          </a>
+          <p className="text-slate">{note}</p>
         </li>
       ))}
     </ul>

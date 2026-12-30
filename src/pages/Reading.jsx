@@ -18,16 +18,16 @@ const bookKey = (book) => `${book.title}|${book.author}`;
 // React state, so keyboard and find-in-page behaviour come for free.
 const Book = ({ book }) => (
   <details>
-    <summary className="cursor-pointer py-0.5 hover:text-red-700">
+    <summary className="cursor-pointer py-1 hover:text-sea">
       {book.title}
       {book.highlight && <span title="Especially good">*</span>}
-      <span className="text-neutral-600">, {book.author}</span>
+      <span className="text-slate">, {book.author}</span>
     </summary>
 
     <div className="mb-4 mt-1 space-y-2 pl-5">
       {/* Books read outside Libby have no format or link, so the line is
           assembled from whatever is actually present. */}
-      <p className="text-neutral-600">
+      <p className="text-slate">
         {[
           book.format,
           book.series,
@@ -82,7 +82,7 @@ const FILTERS = [
 ];
 
 const FilterRow = ({ active, onPick }) => (
-  <div className="flex flex-wrap gap-x-4 gap-y-1">
+  <div className="flex flex-wrap -mx-2 gap-x-2 gap-y-1">
     {[{ key: null, label: 'All' }, ...FILTERS].map((f) => (
       <button
         key={f.key ?? 'all'}
@@ -91,8 +91,8 @@ const FilterRow = ({ active, onPick }) => (
         onClick={() => onPick(f.key)}
         className={
           active === f.key
-            ? 'font-bold'
-            : 'text-blue-700 underline underline-offset-2 hover:text-red-700'
+            ? 'bg-sea px-2 text-white'
+            : 'px-2 hover:text-sea hover:underline'
         }
       >
         {f.label}
@@ -111,7 +111,7 @@ const Reading = () => {
   return (
     <Page title="Reading">
       <header className="space-y-4">
-        <h1>Reading</h1>
+        <h1 className="text-5xl font-bold tracking-tight">Reading</h1>
         <p>
           {books.length} books, newest first. Click one for details and what I
           thought. * marks the especially good ones.
@@ -120,13 +120,19 @@ const Reading = () => {
       </header>
 
       {groupByYear(shown).map(([year, yearBooks]) => (
-        <section key={year} className="mt-8">
-          <h2>
-            {year} ({yearBooks.length})
+        <section
+          key={year}
+          className="mt-12 gap-8 sm:grid sm:grid-cols-[9rem_1fr]"
+        >
+          <h2 className="mb-2">
+            {year}{' '}
+            <span className="font-normal text-slate">{yearBooks.length}</span>
           </h2>
-          {yearBooks.map((book) => (
-            <Book key={bookKey(book)} book={book} />
-          ))}
+          <div className="max-w-[42rem]">
+            {yearBooks.map((book) => (
+              <Book key={bookKey(book)} book={book} />
+            ))}
+          </div>
         </section>
       ))}
     </Page>

@@ -10,17 +10,21 @@ const books = [...allBooks]
 
 const Reading = () => (
   <Section id="reading" title="Reading">
-    <ul className="space-y-1">
+    <ul className="space-y-2">
       {books.slice(0, 5).map((book) => (
         <li key={`${book.title}|${book.author}`}>
           {/* Books read outside Libby have no link, so they render as text. */}
           {book.url ? <a href={book.url}>{book.title}</a> : book.title}
-          {book.highlight && <span title="Especially good">*</span>},{' '}
-          {book.author}
+          {book.highlight && (
+            <span className="font-bold text-sea" title="Especially good">
+              *
+            </span>
+          )}
+          <span className="text-slate">, {book.author}</span>
         </li>
       ))}
     </ul>
-    <p className="mt-3">
+    <p className="mt-5">
       <Link to="/reading">All {books.length} books</Link>
     </p>
   </Section>

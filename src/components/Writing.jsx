@@ -4,7 +4,7 @@ import Section from './Section';
 const INFLECTION = 'https://inflection.fund/writings';
 
 // Newest first. Everything bylined Jonatan on inflection.fund/writings, dated
-// as it is there, plus the two essays that only live on this site (`to`).
+// as it is there, plus the one that only lives on this site (`to`).
 const WRITING = [
   { date: '2026-10', title: 'The Four Seasons of Defense: robot-robot missions and operations', href: `${INFLECTION}/the-four-seasons-of-defense` },
   // The next piece and the two dashboards are in Inflection's feed, but their
@@ -15,7 +15,6 @@ const WRITING = [
   { date: '2026-02', title: 'Economics of the Stratosphere', note: 'interactive', href: 'https://haps-economics.inflection.fund' },
   { date: '2025-12', title: 'Depth vs. Breadth', href: `${INFLECTION}/depth-vs-breadth` },
   { date: '2025-03', title: 'Europe’s New Defense', href: `${INFLECTION}/europes-new-defense` },
-  { date: '2025-02', title: 'European Fellowship', to: '/essays/two' },
   { date: '2024-12', title: 'Address to Machine Offensive 2.0', to: '/essays/one' },
   { date: '2024-11', title: 'Ubitium – ubiquitous compute', href: `${INFLECTION}/ubitium-ubiquitous-compute` },
   { date: '2024-07', title: 'European dynamism through sovereign compute in space', href: `${INFLECTION}/european-dynamism-sovereign-compute-space` },
@@ -28,27 +27,32 @@ const WRITING = [
   { date: '2022-06', title: 'Rethinking asset ownership through a user control and experience lens', href: `${INFLECTION}/rethinking-asset-ownership-user-control-experience` },
 ];
 
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-
-const stamp = (date) => {
-  const [year, month] = date.split('-');
-  return `${MONTHS[Number(month) - 1]} ${year}`;
-};
+const year = (item) => item.date.slice(0, 4);
 
 const Writing = () => (
   <Section id="writing" title="Writing">
-    <ul className="space-y-1">
-      {WRITING.map(({ date, title, note, href, to }) => (
-        <li key={href || to} className="flex gap-4">
-          <span className="w-[4.75rem] shrink-0 text-neutral-600">
-            {stamp(date)}
-          </span>
-          <span>
-            {to ? <Link to={to}>{title}</Link> : <a href={href}>{title}</a>}
-            {note && ` (${note})`}
-          </span>
-        </li>
-      ))}
+    <ul className="-mt-1">
+      {WRITING.map((item, i) => {
+        const startsYear = i === 0 || year(WRITING[i - 1]) !== year(item);
+        return (
+          <li
+            key={item.href || item.to}
+            className={`flex gap-5 py-1 ${startsYear && i > 0 ? 'mt-4' : ''}`}
+          >
+            <span className="w-10 shrink-0 tabular-nums text-slate">
+              {startsYear && year(item)}
+            </span>
+            <span>
+              {item.to ? (
+                <Link to={item.to}>{item.title}</Link>
+              ) : (
+                <a href={item.href}>{item.title}</a>
+              )}
+              {item.note && <span className="text-slate"> ({item.note})</span>}
+            </span>
+          </li>
+        );
+      })}
     </ul>
   </Section>
 );
